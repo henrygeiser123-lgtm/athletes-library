@@ -364,7 +364,7 @@ footer{background:var(--band)}
         <li><b>Safety built in.</b> Time limits for every tool, and it tells you when to see a trainer instead.</li>
       </ul>
       <div class="peek" aria-hidden="true">
-        <div class="peek-top"><span class="tag ball">Peanut ball</span><span class="call">UB-3</span></div>
+        <div class="peek-top"><span class="tag ball">Massage ball</span><span class="call">UB-3</span></div>
         <div class="peek-title">Wall pin and arm reach</div>
         <div class="peek-line"></div><div class="peek-line short"></div><div class="peek-line"></div>
         <div class="peek-lock"><span class="peek-ico"></span>Unlocks with your kit</div>
@@ -373,7 +373,7 @@ footer{background:var(--band)}
         <a class="btn btn-primary" href="../#release-kit">Get the Release Kit</a>
         <span class="buy-price">$44.99 · Free US shipping</span>
       </div>
-      <p class="hint">Cups, a steel scraper, a peanut ball and a stretch strap in one bag. <a href="../">Visit The Athlete's Library</a></p>
+      <p class="hint">Cups, a steel scraper, a massage ball and a stretch strap in one bag. <a href="../">Visit The Athlete's Library</a></p>
     </aside>
   </div>
 </section>
@@ -408,7 +408,7 @@ footer{background:var(--band)}
         <tbody>
           <tr><td>Cups</td><td>Static 3–5 min first time, never over 10. Gliding 1–2 min an area.</td><td>Half squeeze to start. Oil or lotion for gliding. Remove by pressing the skin at the edge. Marks fade over several days; don't re-cup a marked spot.</td></tr>
           <tr><td>Scraper</td><td>30–60 sec a spot, max 2–3 min a muscle group, 2–3 times a week.</td><td>Lotion first. Hold it at 30–45°. Short strokes, one direction. Pink skin is normal. Bruising means too hard.</td></tr>
-          <tr><td>Peanut ball</td><td>30–60 sec a spot, held or small rolls.</td><td>Spine goes in the gap, never on the ball. Zing or tingling means you're on a nerve; move off.</td></tr>
+          <tr><td>Massage ball</td><td>30–60 sec a spot, held or small rolls.</td><td>On muscle only, never on the spine or a bone. Against a wall is gentler than the floor. Zing or tingling means you're on a nerve; move off.</td></tr>
           <tr><td>Strap</td><td>20–30 sec, 2–3 times a side.</td><td>Best when warm, after activity. No bouncing. Stretch to tension, never sharp pain.</td></tr>
         </tbody>
       </table></div>
@@ -449,14 +449,14 @@ const VIDEOS={
 /* ----------------------------------- */
 
 const FEELS={tight:"Tight & stiff",achy:"Achy & heavy",knot:"One tender spot",range:"Limited range"};
-const TOOLS={cups:"Cups",scraper:"Scraper",ball:"Peanut ball",strap:"Strap"};
+const TOOLS={cups:"Cups",scraper:"Scraper",ball:"Massage ball",strap:"Strap"};
 const TOOL_ORDER={ball:0,scraper:1,cups:2,strap:3};
 const TOOL_COLOR={ball:"var(--t-ball)",scraper:"var(--t-scr)",cups:"var(--t-cup)",strap:"var(--t-strap)"};
 const AREAS=[
- {id:"upper-back",name:"Upper back",code:"UB",note:"Between and around the shoulder blades. The spine always sits in the peanut ball's gap.",items:[
-  {t:"ball",n:"Spine-in-the-gap roll",setup:"<b>Position:</b> on your back, knees bent, feet flat. Ball across your upper back, spine in the groove.",steps:["Hands behind your head, elbows in.","Lift your hips a little and roll 2–3 inches at a time from the bottom of your shoulder blades to the top.","Pause on any spot that feels tight and take 2 slow breaths."],time:"60–90 sec",f:["tight","achy"]},
-  {t:"ball",n:"Extension over the ball",setup:"<b>Position:</b> same as above, hips on the floor.",steps:["Hands behind your head. Lean back over the ball for 3–5 slow breaths.","Sit up, move the ball up one notch (about 2 inches), repeat.","Do 3 spots total, stopping below the base of your neck."],time:"About 2 min",f:["range","tight"],w:"Stay above your lower ribs. Not for the lower back."},
-  {t:"ball",n:"Wall pin and arm reach",setup:"<b>Position:</b> standing, back to a wall. One end of the ball on the knot next to your spine, on the muscle, not the bone.",steps:["Lean in until it's a solid 6 out of 10.","Hold 20–30 sec.","Keep the pressure and slowly reach that arm across your body, then overhead. 5–8 slow reps."],time:"60 sec a side",f:["knot"]},
+ {id:"upper-back",name:"Upper back",code:"UB",note:"Between and around the shoulder blades. The ball always goes on the muscle beside the spine, never on the spine itself.",items:[
+  {t:"ball",n:"Beside-the-spine roll",setup:"<b>Position:</b> on your back, knees bent, feet flat. Ball on the muscle between your spine and one shoulder blade.",steps:["Cross your arms over your chest to spread your shoulder blades.","Lift your hips a little and roll 1–2 inches at a time, up and down that strip of muscle.","Pause on any tight spot for 2 slow breaths, then switch sides."],time:"60–90 sec",f:["tight","achy"],w:"Keep the ball on the muscle beside the spine, never on the spine itself. New to it? Start with the wall version (UB-3)."},
+  {t:"ball",n:"Shoulder blade hold and arm sweep",setup:"<b>Position:</b> on your back, hips on the floor. Ball beside your spine, level with the middle of your shoulder blade.",steps:["Let your upper back sink onto the ball for 3–5 slow breaths.","Keep the pressure and slowly sweep that arm up overhead and back down. 5–8 reps.","Move the ball up about 2 inches and repeat, stopping below the base of your neck."],time:"About 2 min",f:["range","tight"],w:"Stay off the spine and above your lower ribs. Not for the lower back."},
+  {t:"ball",n:"Wall pin and arm reach",setup:"<b>Position:</b> standing, back to a wall. Ball on the knot next to your spine, on the muscle, not the bone.",steps:["Lean in until it's a solid 6 out of 10.","Hold 20–30 sec.","Keep the pressure and slowly reach that arm across your body, then overhead. 5–8 slow reps."],time:"60 sec a side",f:["knot"]},
   {t:"cups",n:"Teammate glide",setup:"<b>Position:</b> face down. A teammate or parent does this one.",steps:["Oil the muscles on both sides of the spine.","Half-squeeze a large cup, set it beside the spine, and glide in slow lines down and back up.","Keep it moving the whole time."],time:"1–2 min",f:["achy"],w:"Never on the spine itself or on the shoulder blade bone."}
  ]},
  {id:"lats",name:"Lats & sides",code:"LT",note:"The big muscle under your armpit down the side of your back. Tight lats cut off your overhead reach and swing turn.",items:[
@@ -466,13 +466,13 @@ const AREAS=[
   {t:"cups",n:"Side-body glide",setup:"<b>Position:</b> on your side with your arm overhead. Self or teammate.",steps:["Oil from armpit to hip.","Glide a large cup in lines from the bottom of the ribs up toward the armpit.","Stop short of the armpit."],time:"1 min a side",f:["achy"]}
  ]},
  {id:"shoulder",name:"Back of shoulder",code:"SH",note:"The meat on the back of the shoulder blade and rear shoulder. Throwing arm? Keep pressure light and follow your trainer's plan.",items:[
-  {t:"ball",n:"Wall pin with arm turns",setup:"<b>Position:</b> back to a wall, one end of the ball on the flat part of your shoulder blade.",steps:["Lean into it at a 5–6 out of 10.","Raise that arm to a goalpost position (elbow at shoulder height, bent 90°).","Slowly rotate the forearm down and back up. 8–10 reps."],time:"60 sec a side",f:["knot","tight"]},
+  {t:"ball",n:"Wall pin with arm turns",setup:"<b>Position:</b> back to a wall, ball on the flat part of your shoulder blade.",steps:["Lean into it at a 5–6 out of 10.","Raise that arm to a goalpost position (elbow at shoulder height, bent 90°).","Slowly rotate the forearm down and back up. 8–10 reps."],time:"60 sec a side",f:["knot","tight"]},
   {t:"ball",n:"Floor hold, rear shoulder",setup:"<b>Position:</b> on your back, ball under the back of one shoulder, just off the shoulder blade's edge.",steps:["Let your weight settle into it.","Small circles with your arm on the floor.","Move to a new spot if it zings."],time:"30–60 sec",f:["knot"]},
   {t:"strap",n:"Behind-the-back reach",setup:"<b>Position:</b> standing. Strap over one shoulder; that hand holds the top, the other hand grabs it behind your lower back.",steps:["Top hand slowly pulls the strap up.","The bottom hand slides up your back.","Stop at tension, hold, slowly lower."],time:"20–30 sec, 2x a side",f:["range"],w:"Gentle. Never force a throwing shoulder."},
   {t:"cups",n:"Static cup, shoulder blade",setup:"<b>Position:</b> seated or face down. Teammate places the cup.",steps:["Half squeeze a small cup on the meat of the shoulder blade.","Leave it in place.","Remove by pressing the skin at the edge."],time:"3–5 min",f:["achy"],w:"On muscle only, never on the joint or the top of the shoulder near the neck."}
  ]},
  {id:"chest",name:"Chest & front shoulder",code:"CH",note:"Hitting, push-ups and bench work pull the shoulders forward. Opening the chest helps you stand tall.",items:[
-  {t:"ball",n:"Wall pec pin and slide",setup:"<b>Position:</b> face a wall or door frame. One end of the ball on your chest, below the collarbone, toward the shoulder.",steps:["Lean in until you feel solid pressure.","Slide that arm up and down the wall slowly. 8–10 reps.","Shift the ball an inch and repeat."],time:"60 sec a side",f:["tight","knot"],w:"Stay off the armpit and collarbone."},
+  {t:"ball",n:"Wall pec pin and slide",setup:"<b>Position:</b> face a wall or door frame. Ball on your chest, below the collarbone, toward the shoulder.",steps:["Lean in until you feel solid pressure.","Slide that arm up and down the wall slowly. 8–10 reps.","Shift the ball an inch and repeat."],time:"60 sec a side",f:["tight","knot"],w:"Stay off the armpit and collarbone."},
   {t:"strap",n:"Strap pass-overs",setup:"<b>Position:</b> standing. Hold the strap in front of your hips with a very wide grip.",steps:["Arms straight, raise the strap overhead.","Only go back as far as is comfortable.","Return to the front. Narrow the grip a little over time."],time:"8–10 slow reps",f:["range","tight"],w:"If either shoulder pinches, widen your grip or stop."}
  ]},
  {id:"forearms",name:"Forearms & grip",code:"FA",note:"Swings, throws and grip work load the forearms every day. This is the scraper's home turf.",items:[
@@ -482,7 +482,7 @@ const AREAS=[
   {t:"cups",n:"Small-cup glide",setup:"<b>Position:</b> sitting, forearm supported. Oil first.",steps:["Light squeeze on a small cup.","Glide from wrist toward elbow in lines.","Keep it moving."],time:"1 min an arm",f:["achy"]}
  ]},
  {id:"glutes",name:"Glutes & hips",code:"GL",note:"The engine for throwing, hitting and running. Tight hips often show up as lower back complaints.",items:[
-  {t:"ball",n:"Seated figure-4 pin",setup:"<b>Position:</b> sit on the floor with one end of the ball under one glute. Cross that ankle over the other knee.",steps:["Lean toward the crossed-leg side.","Hold on tender spots, or roll in small circles.","Let the crossed knee drop open to go deeper."],time:"60 sec a side",f:["knot","tight"]},
+  {t:"ball",n:"Seated figure-4 pin",setup:"<b>Position:</b> sit on the floor with the ball under one glute. Cross that ankle over the other knee.",steps:["Lean toward the crossed-leg side.","Hold on tender spots, or roll in small circles.","Let the crossed knee drop open to go deeper."],time:"60 sec a side",f:["knot","tight"]},
   {t:"ball",n:"Side hip roll",setup:"<b>Position:</b> on your side, ball just behind and below the bony point of your hip.",steps:["Prop on your forearm.","Roll an inch or two up and down.","Rotate your hips forward and back to find spots."],time:"60 sec a side",f:["tight","knot"],w:"Not on the bony point itself."},
   {t:"strap",n:"Lying cross-body pull",setup:"<b>Position:</b> on your back, strap around one foot, leg straight up.",steps:["Hold the strap with the opposite hand.","Pull the leg across your body until you feel the outside of the hip.","Keep both shoulders on the floor."],time:"20–30 sec, 2x a side",f:["range","tight"]},
   {t:"cups",n:"Static glute cups",setup:"<b>Position:</b> face down. Teammate or self with a mirror.",steps:["Half-squeeze two large cups on the meat of the glute.","Relax and breathe.","Press the skin at the edge to remove."],time:"3–5 min",f:["achy"]}
@@ -499,13 +499,13 @@ const AREAS=[
  ]},
  {id:"hamstrings",name:"Hamstrings",code:"HM",note:"Back of the thigh. The strap is the main tool here.",items:[
   {t:"strap",n:"Three-way strap stretch",setup:"<b>Position:</b> on your back, strap around the ball of one foot, other leg flat.",steps:["Straight up: pull the leg up with a straight knee.","Inside: let it fall slightly out to the side.","Outside: bring it slightly across your body."],time:"20–30 sec each way",f:["tight","range"]},
-  {t:"ball",n:"Seated hamstring roll",setup:"<b>Position:</b> sitting on the floor, ball under one hamstring, hands behind you.",steps:["Lift your hips a little and roll from below the glute to above the knee.","Cross the other leg on top for more pressure.","Turn your toes in and out to hit both sides."],time:"60 sec a leg",f:["knot","tight"],w:"Stop above the back of the knee."},
+  {t:"ball",n:"Seated hamstring roll",setup:"<b>Position:</b> sitting on a firm chair or bench, ball under one hamstring.",steps:["Lean your weight onto that leg and slowly straighten and bend the knee. 8 reps.","Move the ball a few inches toward the glute or the knee and repeat.","Turn your toes in and out to hit the inside and outside."],time:"60 sec a leg",f:["knot","tight"],w:"Stop above the back of the knee."},
   {t:"cups",n:"Gliding hamstring cups",setup:"<b>Position:</b> face down with a teammate, or sitting on a chair edge with the leg straight. Oil first.",steps:["Half-squeeze a large cup above the back of the knee.","Glide up toward the glute.","Three lines: inside, middle, outside."],time:"1–2 min a leg",f:["achy"],w:"Never on the back of the knee."}
  ]},
  {id:"calves",name:"Calves & feet",code:"CF",note:"Cleats, sprints and long days standing. Good to hit after games and on off days.",items:[
   {t:"scraper",n:"Calf scrape",setup:"<b>Position:</b> sitting, foot up on a bench or chair. Lotion first.",steps:["Scraper at 30–45°.","Short strokes from above the ankle up to below the knee.","Inside, middle and outside lines."],time:"30–60 sec a spot",f:["tight","achy"],w:"Stay off the shin bone and the back of the knee."},
   {t:"ball",n:"Crossed-leg calf roll",setup:"<b>Position:</b> sitting, ball under one calf, other leg crossed on top.",steps:["Lift your hips and roll slowly.","Pin a tender spot and point and flex your foot 8 times.","Rotate the foot in and out."],time:"60 sec a leg",f:["knot"]},
-  {t:"ball",n:"Arch roll",setup:"<b>Position:</b> standing, hold a wall. One end of the ball under the arch of your foot.",steps:["Light weight at first.","Roll slowly from heel to the ball of the foot.","Pause on tender spots."],time:"60 sec a foot",f:["tight","knot"]},
+  {t:"ball",n:"Arch roll",setup:"<b>Position:</b> standing, hold a wall. Ball under the arch of your foot.",steps:["Light weight at first.","Roll slowly from heel to the ball of the foot.","Pause on tender spots."],time:"60 sec a foot",f:["tight","knot"]},
   {t:"strap",n:"Seated calf stretch",setup:"<b>Position:</b> sitting, legs straight, strap around the ball of one foot.",steps:["Pull your toes toward you with a straight knee.","Then bend the knee slightly to hit the lower calf.","Hold each."],time:"20–30 sec each, 2x",f:["tight","range"]}
  ]},
  {id:"lower-back",name:"Lower back",code:"LB",note:"We don't put tools on the lower back. Most lower back tightness in baseball players comes from tight hips, glutes and hamstrings, so work those. Pain that shoots down a leg, numbness, or back pain after a fall or hit needs a trainer or doctor.",items:[
@@ -533,15 +533,15 @@ const TOOL_ORDER_LIST=["ball","scraper","cups","strap"];
 /* Extra moves for tool + area pairs the 35 techniques don't cover.
    fit: "care" = fine with the limits listed, "no" = don't use it here. link = codes of existing techniques to show. */
 const EXTRA={
- "upper-back":{scraper:{fit:"no",short:"Too close to the spine",note:"Skip the scraper here. Most of the upper back sits over the spine and shoulder blades, and you can't reach the rest safely on your own. The peanut ball does this job better."},
+ "upper-back":{scraper:{fit:"no",short:"Too close to the spine",note:"Skip the scraper here. Most of the upper back sits over the spine and shoulder blades, and you can't reach the rest safely on your own. The massage ball does this job better."},
    strap:{fit:"care",note:"The strap can't reach the upper back itself, but opening the chest and lats next to it often helps it feel looser.",link:["CH-2","LT-2"]}},
  "lats":{scraper:{fit:"care",note:"Works best with a teammate. Light strokes on the muscle along your side only.",steps:{setup:"<b>Position:</b> lie on your side, top arm overhead. Lotion on the side of your back.",steps:["A teammate holds the scraper at 30–45°.","Short strokes from the bottom of the ribs up toward the armpit, one direction.","30–60 sec, then switch sides."],time:"30–60 sec a side",w:"Stay off the armpit and the bony edges of the ribs."}}},
  "shoulder":{scraper:{fit:"care",note:"Light pressure on the meaty part of the shoulder blade only, done by a teammate. Throwing arm: skip it unless your athletic trainer says it's fine.",steps:{setup:"<b>Position:</b> sitting or face down. Lotion on the back of the shoulder blade.",steps:["A teammate holds the scraper at 30–45°.","Short, light strokes across the flat part of the shoulder blade.","30–60 sec total."],time:"30–60 sec",w:"Never over the joint, the top of the shoulder or near the neck."}}},
  "chest":{cups:{fit:"care",note:"A small cup can glide on the chest muscle, below the collarbone and toward the shoulder.",steps:{setup:"<b>Position:</b> lying on your back or sitting. Oil first.",steps:["Light squeeze on a small cup.","Glide from the middle of the chest out toward the front of the shoulder.","Keep it moving."],time:"1 min a side",w:"Stay off the collarbone, breastbone and armpit."}},
    scraper:{fit:"care",note:"Light strokes on the chest muscle only.",steps:{setup:"<b>Position:</b> lying on your back. Lotion first.",steps:["Scraper at 30–45°.","Short strokes from the middle of the chest out toward the shoulder, below the collarbone.","30–60 sec a side."],time:"30–60 sec a side",w:"Stay off the collarbone, breastbone and armpit."}}},
  "forearms":{strap:{fit:"care",note:"Not really a strap area. A wall stretch does the same job with no tool.",steps:{setup:"<b>Position:</b> standing, arm straight out, palm flat on a wall with fingers pointing down.",steps:["Keep your elbow straight.","Lean gently until you feel the inside of the forearm stretch.","Hold, then turn the hand over (back of hand on the wall) for the top of the forearm."],time:"20–30 sec each way"}}},
- "glutes":{scraper:{fit:"no",short:"Too thick for it to reach",note:"Skip it. The glutes are too thick for the scraper to do much. Use the peanut ball or cups instead."}},
- "hip-flexors":{ball:{fit:"care",note:"Use it on the front-outside of the hip, never in the crease. The crease and the inner groin have a big nerve and artery close to the surface.",steps:{setup:"<b>Position:</b> face down on your forearms. One end of the ball just below and to the outside of the bony point at the front of your hip.",steps:["Let some of your weight sink onto the ball. Start light.","Hold on a tight spot for 3–5 slow breaths, or make small rolls of an inch or two.","For more, bend that knee and slowly swing the foot side to side."],time:"60 sec a side",w:"Stay out of the hip crease and inner groin. A pulse, a zing or tingling means move off right away."}},
+ "glutes":{scraper:{fit:"no",short:"Too thick for it to reach",note:"Skip it. The glutes are too thick for the scraper to do much. Use the massage ball or cups instead."}},
+ "hip-flexors":{ball:{fit:"care",note:"Use it on the front-outside of the hip, never in the crease. The crease and the inner groin have a big nerve and artery close to the surface.",steps:{setup:"<b>Position:</b> face down on your forearms. Ball just below and to the outside of the bony point at the front of your hip.",steps:["Let some of your weight sink onto the ball. Start light.","Hold on a tight spot for 3–5 slow breaths, or make small rolls of an inch or two.","For more, bend that knee and slowly swing the foot side to side."],time:"60 sec a side",w:"Stay out of the hip crease and inner groin. A pulse, a zing or tingling means move off right away."}},
    cups:{fit:"care",note:"Glide cups on the top of the thigh just below the hip, the upper part of your quad. Never in the crease.",link:["QD-1"]},
    scraper:{fit:"care",note:"Scrape the upper third of the front of the thigh, stopping a hand's width below the crease.",link:["QD-3"]}},
  "hamstrings":{scraper:{fit:"care",note:"Easiest with a teammate while you lie face down.",steps:{setup:"<b>Position:</b> face down, or sitting on a chair edge with the leg straight. Lotion first.",steps:["Scraper at 30–45°.","Short strokes from just above the back of the knee up toward the glute.","Three lines: inside, middle, outside."],time:"30–60 sec a spot",w:"Never on the back of the knee."}}},
@@ -574,7 +574,7 @@ function techDetails(t,key){return `<details class="tech"><summary><span>${esc(t
 const TOOL_ICON={
  cups:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 25 C7 15 11 8 16 8 C21 8 25 15 25 25 Z M5 25 H27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>',
  scraper:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21 C10 12 20 8 28 10 L27 14 C19 13 11 17 7 23 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
- ball:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="21" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+ ball:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 13.5 A6.5 6.5 0 0 1 15 9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
  strap:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="10" width="9" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="10" width="9" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="21" y="10" width="9" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
 function showTools(){
   clearOpts();
@@ -751,7 +751,7 @@ function requestFlow(lead){
     <label class="hint" for="rqPos">Your position (optional)</label>
     <input id="rqPos" style="min-height:44px;padding:0 12px;font:inherit;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)" placeholder="Shortstop, catcher, pitcher...">
     <label class="hint" for="rqText">Where it bothers you, what makes it worse, and what you've tried</label>
-    <textarea id="rqText" placeholder="Example: Right side of my upper back gets tight after hitting, worse on the day after a doubleheader. Peanut ball helps a little."></textarea>
+    <textarea id="rqText" placeholder="Example: Right side of my upper back gets tight after hitting, worse on the day after a doubleheader. The massage ball helps a little."></textarea>
     <p class="hint">Don't include anything private like your address or full name. If something feels sharp, numb, swollen or keeps getting worse, see an athletic trainer or doctor first.</p>
     <div class="chat-actions"><button class="btn btn-primary btn-small" type="button" id="rqCopy">Copy my request</button>${REQUEST_FORM_URL?`<a class="btn btn-ghost btn-small" href="${REQUEST_FORM_URL}" target="_blank" rel="noopener">Open request form</a>`:`<span class="hint">Request form link coming soon</span>`}</div>
     <p class="hint" id="rqNote" aria-live="polite"></p>
