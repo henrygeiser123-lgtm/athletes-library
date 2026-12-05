@@ -227,6 +227,7 @@ body.locked .hero{padding-block:40px}
 /* Rules */
 .stopbox h3{color:var(--redtext)}
 footer{background:var(--band)}
+.lock-btn{margin-left:auto;color:var(--muted);font-size:13px}
 
 /* Locked screen: unlock + buy */
 .lock-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -375,6 +376,7 @@ footer{background:var(--band)}
       <button class="tab" role="tab" id="tab-coach" aria-selected="true" data-tab="coach">Smart guide</button>
       <button class="tab" role="tab" id="tab-all" aria-selected="false" data-tab="all">All 35 techniques</button>
       <button class="tab" role="tab" id="tab-rules" aria-selected="false" data-tab="rules">Tool rules</button>
+      <button class="tab lock-btn" type="button" id="lockBtn" title="Lock the guide on this device">Lock guide</button>
     </div>
   </nav>
 
@@ -776,7 +778,12 @@ function renderCatalog(){
 }
 
 /* ---------- Boot ---------- */
-if(store.get("rk_unlocked")==="1")unlock();else document.body.classList.add("locked");
+function lockGuide(){try{localStorage.removeItem("rk_unlocked")}catch(e){}
+  document.body.classList.add("locked");document.getElementById("appView").hidden=true;document.getElementById("lockView").hidden=false;
+  document.getElementById("codeInput").value="";document.getElementById("codeErr").textContent="";window.scrollTo(0,0)}
+document.getElementById("lockBtn").addEventListener("click",lockGuide);
+if(location.hash==="#lock")lockGuide();
+else if(store.get("rk_unlocked")==="1")unlock();else document.body.classList.add("locked");
 </script>
 </body>
 </html>
