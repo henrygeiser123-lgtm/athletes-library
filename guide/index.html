@@ -15,6 +15,7 @@
 <style>
 /* Layout: locked "smart guide" for kit owners. Unlock screen, then a coach-style conversation that builds a timed plan; the full catalog and tool rules sit in tabs beside it. */
 :root{
+  color-scheme:light;
   --navy:#1E2B48; --red:#B8322A; --accent:#2F6A97; --accentFill:#7BAFD4; --onAccent:#1E2B48; --paper:#FFFFFF; --band:#FAFAFC; --ink:#1A2133; --muted:#4A5470;
   --line:#D9DEE9; --card:#FFFFFF; --head:#1E2B48; --redtext:#B8322A; --chip:#FFFFFF; --chipOn:#1E2B48; --chipOnText:#FFFFFF;
   --warnbg:#FBEDEB; --cardline:#E8B9B4; --bot:#FAFAFC; --me:#1E2B48; --meText:#FFFFFF; --ok:#2F7A4A;
@@ -22,16 +23,6 @@
   --display:"Oswald","Arial Narrow",Impact,sans-serif;
   --body:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0F1524; --band:#151D30; --card:#18213A; --ink:#E9EDF5; --muted:#A9B2C7; --line:#2A3654; --head:#EEF1F8;
-  --redtext:#EE7A6E; --chip:#18213A; --chipOn:#2F6A97; --accent:#9CC6E4; --accentFill:#7BAFD4; --onAccent:#0F1524; --chipOnText:#FFFFFF; --warnbg:#2A1A20; --cardline:#5A2A2A; --navy:#2A3A60; --red:#C23B30;
-  --bot:#18213A; --me:#2A3A60; --meText:#EEF1F8; --ok:#7CC793;
-  --t-cup:#7DB8D6; --t-scr:#B9BDC9; --t-ball:#E0A866; --t-strap:#8CC99A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#0F1524; --band:#151D30; --card:#18213A; --ink:#E9EDF5; --muted:#A9B2C7; --line:#2A3654; --head:#EEF1F8;
-  --redtext:#EE7A6E; --chip:#18213A; --chipOn:#2F6A97; --accent:#9CC6E4; --accentFill:#7BAFD4; --onAccent:#0F1524; --chipOnText:#FFFFFF; --warnbg:#2A1A20; --cardline:#5A2A2A; --navy:#2A3A60; --red:#C23B30;
-  --bot:#18213A; --me:#2A3A60; --meText:#EEF1F8; --ok:#7CC793;
-  --t-cup:#7DB8D6; --t-scr:#B9BDC9; --t-ball:#E0A866; --t-strap:#8CC99A; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
