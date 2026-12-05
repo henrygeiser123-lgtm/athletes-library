@@ -164,6 +164,43 @@ p { margin: 0; text-wrap: pretty; }
 .signup input:focus-visible { border-color: var(--focus); }
 .form-note { margin-top: 10px; font-size: 0.95rem; color: var(--muted); min-height: 1.6em; }
 
+/* Sport picker (waitlist freebie) */
+.sport-dialog { border: none; border-radius: 16px; padding: 0; width: min(520px, calc(100vw - 32px)); background: var(--card); color: var(--ink); box-shadow: 0 24px 60px rgba(15,21,36,0.35); }
+.sport-dialog::backdrop { background: rgba(15,21,36,0.55); backdrop-filter: blur(4px); }
+.sport-dialog form { padding: 28px 28px 24px; margin: 0; }
+.sport-dialog .eyebrow-s { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.sport-dialog h3 { margin: 6px 0 4px; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--heading); }
+.sport-dialog p { margin: 0; color: var(--muted); }
+.sport-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; border: 0; }
+.sport-list legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sport-opt { position: relative; }
+.sport-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sport-opt span { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 12px; border: 2px solid var(--line); border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--heading); background: var(--band); transition: border-color .15s, background .15s; }
+.sport-opt:hover span { border-color: var(--carolina); }
+.sport-opt input:checked + span { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--on-fill); }
+.sport-opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sport-opt.wide { grid-column: 1 / -1; }
+.sport-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
+.sport-dialog .form-note { margin-top: 12px; }
+.freebie-line { margin-top: 10px; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-accent); }
+
+/* Corner nudge (freebie) */
+.nudge { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 320px; max-width: calc(100vw - 24px); background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(15,21,36,0.18); padding: 16px 16px 14px; transform: translateY(16px); opacity: 0; transition: transform .35s ease, opacity .35s ease; }
+.nudge.show { transform: none; opacity: 1; }
+.nudge .eyebrow-s { font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); padding-right: 36px; }
+.nudge h4 { margin: 4px 0 2px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--heading); padding-right: 36px; }
+.nudge p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.nudge form { display: flex; gap: 8px; margin-top: 12px; }
+.nudge input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 12px; font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 6px; }
+.nudge input:focus-visible { border-color: var(--focus); }
+.nudge .btn { min-height: 44px; padding: 0 14px; white-space: nowrap; }
+.nudge-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: none; border-radius: 50%; background: var(--band); color: var(--heading); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.nudge-x:hover { background: var(--line); }
+.nudge-x:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.nudge .form-note { margin-top: 6px; font-size: 0.85rem; min-height: 0; }
+@media (max-width: 560px) { .nudge { right: 12px; left: 12px; bottom: 12px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
+
 /* Product page */
 .crumbs { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .product-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; margin-top: 24px; }
@@ -1057,7 +1094,28 @@ details p { padding-bottom: 16px; max-width: 42em; }
         <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         <button class="btn btn-primary" type="submit">Join the waitlist</button>
       </form>
+      <p class="freebie-line" id="freebie-line" hidden>Get a free guide, tailored to your sport</p>
       <p class="form-note" id="signup-note" aria-live="polite"></p>
+      <dialog class="sport-dialog" id="sport-dialog" aria-labelledby="sport-title">
+        <form method="dialog" id="sport-form" novalidate>
+          <div class="eyebrow-s">Your free guide</div>
+          <h3 id="sport-title">Pick your sport</h3>
+          <p>We’ll send the 5-Minute Post-Game Reset built for it.</p>
+          <fieldset class="sport-list">
+            <legend>Sport</legend>
+            <label class="sport-opt"><input type="radio" name="sport" value="baseball"><span>Baseball / Softball</span></label>
+            <label class="sport-opt"><input type="radio" name="sport" value="football"><span>Football</span></label>
+            <label class="sport-opt"><input type="radio" name="sport" value="soccer"><span>Soccer</span></label>
+            <label class="sport-opt"><input type="radio" name="sport" value="basketball"><span>Basketball</span></label>
+            <label class="sport-opt wide"><input type="radio" name="sport" value="any"><span>Any sport</span></label>
+          </fieldset>
+          <p class="form-note" id="sport-note" aria-live="polite"></p>
+          <div class="sport-actions">
+            <button class="btn btn-ghost" type="button" id="sport-cancel">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="sport-send">Send my guide</button>
+          </div>
+        </form>
+      </dialog>
       <p class="rv" style="--d: 0.26s; margin-top: 18px"><a class="btn btn-ghost" href="#release-kit">See the Release Kit</a></p>
       <div class="price-line rv" style="--d: 0.3s; margin-top: 18px">$44.99 · Free US shipping · Ages 13+</div>
     </div>
@@ -1167,6 +1225,18 @@ details p { padding-bottom: 16px; max-width: 42em; }
   </div>
 </footer>
 
+<aside class="nudge" id="nudge" aria-labelledby="nudge-title" hidden>
+  <button class="nudge-x" type="button" id="nudge-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div class="eyebrow-s">Free guide</div>
+  <h4 id="nudge-title">5-Minute Post-Game Reset</h4>
+  <p>Tailored to your sport. Join the waitlist and we’ll send it free.</p>
+  <form id="nudge-form" novalidate>
+    <label for="nudge-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+    <input id="nudge-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="btn btn-primary" type="submit">Get it</button>
+  </form>
+  <p class="form-note" id="nudge-note" aria-live="polite"></p>
+</aside>
 <script>
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
@@ -1344,17 +1414,110 @@ details p { padding-bottom: 16px; max-width: 42em; }
   }
   route();
 
+  // Kit form action URLs, one per sport. Paste each form's action URL
+  // (https://app.kit.com/forms/<ID>/subscriptions) from its embed code.
+  // While any are empty, the site stays in preview mode and promises no freebie.
+  var KIT_FORMS = {
+    baseball: '',
+    football: '',
+    soccer: '',
+    basketball: '',
+    any: ''
+  };
+  var live = Object.keys(KIT_FORMS).every(function (k) { return KIT_FORMS[k]; });
+
   var form = document.getElementById('signup-form');
   var note = document.getElementById('signup-note');
+  var email = document.getElementById('signup-email');
+  var dialog = document.getElementById('sport-dialog');
+  var sportForm = document.getElementById('sport-form');
+  var sportNote = document.getElementById('sport-note');
+  var sendBtn = document.getElementById('sport-send');
+  if (live) document.getElementById('freebie-line').hidden = false;
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = document.getElementById('signup-email');
     if (!email.value || !email.checkValidity()) {
       note.textContent = 'Enter an email address like name@example.com.';
       email.focus();
       return;
     }
-    note.textContent = 'This is a preview, so nothing was saved. The waitlist opens with the real store.';
+    if (!live) {
+      note.textContent = 'This is a preview, so nothing was saved. The waitlist opens with the real store.';
+      return;
+    }
+    note.textContent = '';
+    openPicker(email.value.trim(), note);
+  });
+
+  var pendingEmail = '', doneNote = note;
+  function openPicker(addr, target) {
+    pendingEmail = addr; doneNote = target;
+    sportNote.textContent = '';
+    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+  }
+
+  document.getElementById('sport-cancel').addEventListener('click', function () {
+    dialog.close ? dialog.close() : dialog.removeAttribute('open');
+  });
+
+  // Corner nudge: shows once, 10 seconds in, never over the waitlist itself.
+  var nudge = document.getElementById('nudge');
+  var nudgeNote = document.getElementById('nudge-note');
+  var nudgeEmail = document.getElementById('nudge-email');
+  function remember(key, days) { try { localStorage.setItem(key, String(Date.now() + days * 864e5)); } catch (err) {} }
+  function blocked(key) { try { return Number(localStorage.getItem(key) || 0) > Date.now(); } catch (err) { return false; } }
+  function hideNudge() {
+    nudge.classList.remove('show');
+    setTimeout(function () { nudge.hidden = true; }, 350);
+  }
+  document.getElementById('nudge-x').addEventListener('click', function () {
+    remember('tal_nudge_closed', 7);
+    hideNudge();
+  });
+  document.getElementById('nudge-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!nudgeEmail.value || !nudgeEmail.checkValidity()) {
+      nudgeNote.textContent = 'Enter an email like name@example.com.';
+      nudgeEmail.focus();
+      return;
+    }
+    nudgeNote.textContent = '';
+    openPicker(nudgeEmail.value.trim(), nudgeNote);
+  });
+  if (live && !blocked('tal_nudge_closed') && !blocked('tal_joined')) {
+    setTimeout(function () {
+      var w = document.getElementById('waitlist');
+      var r = w && w.getBoundingClientRect();
+      var onWaitlist = r && r.top < innerHeight && r.bottom > 0;
+      if (onWaitlist || dialog.open) return;
+      nudge.hidden = false;
+      requestAnimationFrame(function () { nudge.classList.add('show'); });
+    }, 10000);
+  }
+
+  sportForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var picked = sportForm.querySelector('input[name="sport"]:checked');
+    if (!picked) { sportNote.textContent = 'Pick a sport to get your guide.'; return; }
+    var data = new FormData();
+    data.append('email_address', pendingEmail);
+    sendBtn.disabled = true;
+    sportNote.textContent = 'Sending…';
+    fetch(KIT_FORMS[picked.value], { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
+      .then(function () {
+        dialog.close ? dialog.close() : dialog.removeAttribute('open');
+        form.reset();
+        sportForm.reset();
+        doneNote.textContent = 'You’re on the list. Check your inbox to confirm your email, and your guide will arrive right after.';
+        remember('tal_joined', 3650);
+        if (doneNote === nudgeNote) setTimeout(hideNudge, 4000); else hideNudge();
+      })
+      .catch(function () {
+        sportNote.textContent = 'Something went wrong. Please try again in a minute.';
+      })
+      .then(function () { sendBtn.disabled = false; });
   });
 })();
 </script>
