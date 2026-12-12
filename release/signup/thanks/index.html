@@ -28,6 +28,7 @@
   <div class="ty-card">
     <p>Open it right here, no need to wait for the email.</p>
     <a class="ty-btn" id="ty-sheet" href="../../">Open my Post-Game Release sheet</a>
+    <p class="ty-alt" id="ty-pdf-row" hidden><a id="ty-pdf" href="../../" download>Download the PDF</a> to save or print it.</p>
     <p class="ty-alt">One more step: check your inbox and tap <b>Confirm</b> in the email from The Athlete’s Library. That keeps you on the list. If you don’t see it in a few minutes, check Promotions or Spam.</p>
     <p class="ty-alt">Want a different sport? <a href="../../">See all five sheets</a>.</p>
   </div>
@@ -44,6 +45,8 @@
   var a = document.getElementById('ty-sheet');
   a.href = '../../' + S.sheets[sport];
   a.textContent = 'Open my ' + S.names[sport] + ' sheet';
+  document.getElementById('ty-pdf').href = '../../' + S.pdfs[sport];
+  document.getElementById('ty-pdf-row').hidden = false;
 })();
 </script>
 </body>

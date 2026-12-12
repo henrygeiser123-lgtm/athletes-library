@@ -18,6 +18,13 @@
     basketball: 'basketball/',
     any: 'any-sport/'
   };
+  var pdfs = {
+    baseball: 'pdf/Post-Game-Release_Baseball-Softball.pdf',
+    football: 'pdf/Post-Game-Release_Football.pdf',
+    soccer: 'pdf/Post-Game-Release_Soccer.pdf',
+    basketball: 'pdf/Post-Game-Release_Basketball.pdf',
+    any: 'pdf/Post-Game-Release_Any-Sport.pdf'
+  };
   var names = {
     baseball: 'Baseball & Softball',
     football: 'Football',
@@ -50,5 +57,5 @@
     });
   }
 
-  window.TAL_SIGNUP = { live: live, forms: forms, sheets: sheets, names: names, subscribe: subscribe };
+  window.TAL_SIGNUP = { live: live, forms: forms, sheets: sheets, pdfs: pdfs, names: names, subscribe: subscribe };
 })();

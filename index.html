@@ -204,6 +204,30 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-width: 560px) { .nudge { right: 12px; left: 12px; bottom: 12px; width: auto; } }
 @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
 
+/* Two-step signup (sport, then email) */
+.flow-q { margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--heading); padding-right: 36px; }
+.flow-sports { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.flow-sports button { min-height: 44px; padding: 4px 10px; border: 2px solid var(--line); border-radius: 999px; background: var(--band); color: var(--heading); font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }
+.flow-sports button:hover { border-color: var(--carolina); }
+.flow-sports button:focus-visible, .flow-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.flow-sports .wide { grid-column: 1 / -1; }
+.flow-fine { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
+.flow-sr { display: block; margin-top: 12px; font-size: 0; }
+.flow-sr input { width: 100%; min-height: 46px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 8px; }
+.flow-sr input:focus-visible { border-color: var(--focus); outline: none; }
+.flow-age { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 0.92rem; color: var(--ink); }
+.flow-age input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--heading); }
+.flow-consent { margin: 6px 0 0; font-size: 0.78rem; color: var(--muted); }
+.flow .flow-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; margin-top: 12px; }
+.flow-note { margin: 6px 0 0; font-size: 0.85rem; color: var(--warn, #B42318); min-height: 0; }
+.flow-back { margin-top: 8px; padding: 6px 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.flow-pdf { display: block; margin-top: 10px; font-size: 0.9rem; color: var(--accent); text-align: center; }
+.nudge { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
+.flow form.flow-step { display: block; margin: 0; }
+.flow .flow-age input { width: 18px; height: 18px; min-height: 0; padding: 0; border: none; border-radius: 3px; flex: none; }
+.flow-card { max-width: 460px; margin: 26px auto 0; text-align: left; background: var(--card); color: var(--ink); border-radius: 18px; padding: 22px; box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+.flow-card .flow-q { padding-right: 0; }
+
 /* Product page */
 .crumbs { font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .product-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; margin-top: 24px; }
@@ -1136,35 +1160,38 @@ details p { padding-bottom: 16px; max-width: 42em; }
       <p class="pp-sub rv" style="--d: 0.1s; margin: 20px auto 0" data-signup-off>Join the waitlist to be first when the Release Kit drops.</p>
       <p class="pp-sub rv" style="--d: 0.1s; margin: 20px auto 0" data-signup-on hidden>Join the waitlist before the Release Kit drops and get <b>15% off your first order</b>, plus a <b>free Post-Game Release sheet</b> built for your sport.</p>
       <p class="offer-price final-price rv" style="--d: 0.14s" data-signup-on hidden><span class="op-base">$49.99</span><span class="op-arrow" aria-hidden="true">→</span><span class="op-deal">$42.49 for waitlist members</span></p>
-      <form class="signup pp-signup rv" id="signup-form" novalidate style="--d: 0.2s">
-        <label for="signup-email">Email address</label>
-        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn btn-primary" type="submit" id="signup-btn">Join the waitlist</button>
-      </form>
-      <p class="freebie-line" id="freebie-line" hidden>15% off at launch + a free Post-Game Release sheet for your sport</p>
-      <p class="form-note" id="signup-note" aria-live="polite"></p>
-      <dialog class="sport-dialog" id="sport-dialog" aria-labelledby="sport-title">
-        <form method="dialog" id="sport-form" novalidate>
-          <div class="eyebrow-s">Your free Release sheet</div>
-          <h3 id="sport-title">Pick your sport</h3>
-          <p>We’ll send the Post-Game Release sheet built for it now, and your 15% off code when the kit drops.</p>
-          <fieldset class="sport-list">
-            <legend>Sport</legend>
-            <label class="sport-opt"><input type="radio" name="sport" value="baseball"><span>Baseball / Softball</span></label>
-            <label class="sport-opt"><input type="radio" name="sport" value="football"><span>Football</span></label>
-            <label class="sport-opt"><input type="radio" name="sport" value="soccer"><span>Soccer</span></label>
-            <label class="sport-opt"><input type="radio" name="sport" value="basketball"><span>Basketball</span></label>
-            <label class="sport-opt wide"><input type="radio" name="sport" value="any"><span>Any sport</span></label>
-          </fieldset>
-          <label class="sport-age"><input type="checkbox" id="sport-age"><span>I’m 13 or older.</span></label>
-          <p class="sport-consent">You’ll get your sheet plus occasional updates from The Athlete’s Library. Unsubscribe anytime.</p>
-          <p class="form-note" id="sport-note" aria-live="polite"></p>
-          <div class="sport-actions">
-            <button class="btn btn-ghost" type="button" id="sport-cancel">Cancel</button>
-            <button class="btn btn-primary" type="submit" id="sport-send">Claim my offer</button>
-          </div>
-        </form>
-      </dialog>
+      <div class="flow-card rv" id="waitlist-flow" style="--d: 0.2s">
+<div class="flow" data-flow>
+  <div class="flow-step" data-step="sport">
+    <h4 class="flow-q">Which sport do you play?</h4>
+    <div class="flow-sports">
+      <button type="button" data-sport="baseball">Baseball / Softball</button>
+      <button type="button" data-sport="football">Football</button>
+      <button type="button" data-sport="soccer">Soccer</button>
+      <button type="button" data-sport="basketball">Basketball</button>
+      <button type="button" data-sport="any" class="wide">Any sport</button>
+    </div>
+    <p class="flow-fine" data-signup-on hidden>Get 15% off your first order + your free Post-Game Release sheet.</p>
+    <p class="flow-fine" data-signup-off>Get your free Post-Game Release sheet for your sport.</p>
+  </div>
+  <form class="flow-step" data-step="email" novalidate hidden>
+    <h4 class="flow-q">Your <span data-sport-name></span> sheet + 15% off</h4>
+    <p class="flow-fine">Enter your email for the PDF now and a one-time-use 15% off code when the Release Kit drops.</p>
+    <label class="flow-sr">Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label class="flow-age"><input type="checkbox" name="age"><span>I’m 13 or older.</span></label>
+    <p class="flow-consent">You’ll get your sheet plus occasional updates from The Athlete’s Library. Unsubscribe anytime.</p>
+    <button class="btn btn-primary flow-go" type="submit">Send my sheet + code</button>
+    <p class="flow-note" aria-live="polite"></p>
+    <button class="flow-back" type="button">← Change sport</button>
+  </form>
+  <div class="flow-step" data-step="open" hidden>
+    <h4 class="flow-q">Your <span data-sport-name></span> sheet is ready</h4>
+    <a class="btn btn-primary flow-go" data-open href="release/">Open my sheet</a>
+    <a class="flow-pdf" data-pdf href="release/" download>Download the PDF</a>
+    <button class="flow-back" type="button">← Change sport</button>
+  </div>
+</div>
+</div>
       <p class="rv" style="--d: 0.26s; margin-top: 18px"><a class="btn btn-ghost" href="#release-kit">See the Release Kit</a></p>
       <div class="price-line rv" style="--d: 0.3s; margin-top: 18px">$49.99 · Free US shipping · Ages 13+</div>
       <p class="fine rv" style="--d: 0.32s; margin-top: 10px" data-signup-on hidden>One 15% code per email, for your first Release Kit order.</p>
@@ -1276,17 +1303,38 @@ details p { padding-bottom: 16px; max-width: 42em; }
   </div>
 </footer>
 
-<aside class="nudge" id="nudge" aria-labelledby="nudge-title" hidden>
+<aside class="nudge" id="nudge" aria-label="Free Post-Game Release sheet" hidden>
   <button class="nudge-x" type="button" id="nudge-x" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
-  <div class="eyebrow-s">Launch offer</div>
-  <h4 id="nudge-title">15% off + a free Release sheet</h4>
-  <p>Join the waitlist before the Release Kit drops. Your sport’s Post-Game Release sheet comes free.</p>
-  <form id="nudge-form" novalidate>
-    <label for="nudge-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-    <input id="nudge-email" type="email" autocomplete="email" placeholder="you@example.com" required>
-    <button class="btn btn-primary" type="submit">Claim it</button>
+  <div class="flow" data-flow>
+  <div class="flow-step" data-step="sport">
+    <h4 class="flow-q">Which sport do you play?</h4>
+    <div class="flow-sports">
+      <button type="button" data-sport="baseball">Baseball / Softball</button>
+      <button type="button" data-sport="football">Football</button>
+      <button type="button" data-sport="soccer">Soccer</button>
+      <button type="button" data-sport="basketball">Basketball</button>
+      <button type="button" data-sport="any" class="wide">Any sport</button>
+    </div>
+    <p class="flow-fine" data-signup-on hidden>Get 15% off your first order + your free Post-Game Release sheet.</p>
+    <p class="flow-fine" data-signup-off>Get your free Post-Game Release sheet for your sport.</p>
+  </div>
+  <form class="flow-step" data-step="email" novalidate hidden>
+    <h4 class="flow-q">Your <span data-sport-name></span> sheet + 15% off</h4>
+    <p class="flow-fine">Enter your email for the PDF now and a one-time-use 15% off code when the Release Kit drops.</p>
+    <label class="flow-sr">Email address<input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
+    <label class="flow-age"><input type="checkbox" name="age"><span>I’m 13 or older.</span></label>
+    <p class="flow-consent">You’ll get your sheet plus occasional updates from The Athlete’s Library. Unsubscribe anytime.</p>
+    <button class="btn btn-primary flow-go" type="submit">Send my sheet + code</button>
+    <p class="flow-note" aria-live="polite"></p>
+    <button class="flow-back" type="button">← Change sport</button>
   </form>
-  <p class="form-note" id="nudge-note" aria-live="polite"></p>
+  <div class="flow-step" data-step="open" hidden>
+    <h4 class="flow-q">Your <span data-sport-name></span> sheet is ready</h4>
+    <a class="btn btn-primary flow-go" data-open href="release/">Open my sheet</a>
+    <a class="flow-pdf" data-pdf href="release/" download>Download the PDF</a>
+    <button class="flow-back" type="button">← Change sport</button>
+  </div>
+</div>
 </aside>
 <script src="release/signup/forms.js"></script>
 <script>
@@ -1471,49 +1519,54 @@ details p { padding-bottom: 16px; max-width: 42em; }
   var live = SIGNUP.live;
   Array.prototype.forEach.call(document.querySelectorAll('[data-signup-on]'), function (el) { el.hidden = !live; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-signup-off]'), function (el) { el.hidden = live; });
-  if (live) document.getElementById('signup-btn').textContent = 'Claim 15% off';
 
-  var form = document.getElementById('signup-form');
-  var note = document.getElementById('signup-note');
-  var email = document.getElementById('signup-email');
-  var dialog = document.getElementById('sport-dialog');
-  var sportForm = document.getElementById('sport-form');
-  var sportNote = document.getElementById('sport-note');
-  var sendBtn = document.getElementById('sport-send');
-  if (live) document.getElementById('freebie-line').hidden = false;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!email.value || !email.checkValidity()) {
-      note.textContent = 'Enter an email address like name@example.com.';
-      email.focus();
-      return;
-    }
-    if (!live) {
-      note.textContent = 'This is a preview, so nothing was saved. The waitlist opens with the real store.';
-      return;
-    }
-    note.textContent = '';
-    openPicker(email.value.trim(), note);
-  });
-
-  var pendingEmail = '', doneNote = note;
-  function openPicker(addr, target) {
-    pendingEmail = addr; doneNote = target;
-    sportNote.textContent = '';
-    if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
-  }
-
-  document.getElementById('sport-cancel').addEventListener('click', function () {
-    dialog.close ? dialog.close() : dialog.removeAttribute('open');
-  });
-
-  // Corner nudge: shows once, 10 seconds in, never over the waitlist itself.
-  var nudge = document.getElementById('nudge');
-  var nudgeNote = document.getElementById('nudge-note');
-  var nudgeEmail = document.getElementById('nudge-email');
   function remember(key, days) { try { localStorage.setItem(key, String(Date.now() + days * 864e5)); } catch (err) {} }
   function blocked(key) { try { return Number(localStorage.getItem(key) || 0) > Date.now(); } catch (err) { return false; } }
+
+  // Two-step signup: pick a sport, then email (or open the sheet while email signup is off).
+  function setupFlow(root) {
+    var steps = {};
+    Array.prototype.forEach.call(root.querySelectorAll('[data-step]'), function (el) { steps[el.getAttribute('data-step')] = el; });
+    var sport = '';
+    function show(name) {
+      Object.keys(steps).forEach(function (k) { steps[k].hidden = k !== name; });
+      var f = steps[name].querySelector('input[type=email], [data-open], button[data-sport]');
+      if (f && name !== 'sport') f.focus();
+    }
+    Array.prototype.forEach.call(root.querySelectorAll('[data-sport]'), function (b) {
+      b.addEventListener('click', function () {
+        sport = b.getAttribute('data-sport');
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sport-name]'), function (n) { n.textContent = SIGNUP.names ? SIGNUP.names[sport] : ''; });
+        if (live) { show('email'); return; }
+        var open = root.querySelector('[data-open]'), pdf = root.querySelector('[data-pdf]');
+        if (SIGNUP.sheets) { open.href = 'release/' + SIGNUP.sheets[sport]; pdf.href = 'release/' + SIGNUP.pdfs[sport]; }
+        show('open');
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.flow-back'), function (b) {
+      b.addEventListener('click', function () { show('sport'); });
+    });
+    var form = steps.email, note = form.querySelector('.flow-note'), go = form.querySelector('.flow-go');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.querySelector('input[type=email]'), age = form.querySelector('input[name=age]');
+      if (!email.value || !email.checkValidity()) { note.textContent = 'Enter an email like name@example.com.'; email.focus(); return; }
+      if (!age.checked) { note.textContent = 'Please confirm you’re 13 or older.'; age.focus(); return; }
+      note.textContent = '';
+      go.disabled = true; go.textContent = 'Sending…';
+      SIGNUP.subscribe(sport, email.value.trim()).then(function () {
+        remember('tal_joined', 3650);
+        location.href = 'release/signup/thanks/?sport=' + encodeURIComponent(sport);
+      }, function (err) {
+        note.textContent = err && err.message ? err.message : 'Something went wrong. Please try again in a minute.';
+        go.disabled = false; go.textContent = 'Send my sheet + code';
+      });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-flow]'), setupFlow);
+
+  // Corner card: shows once, 10 seconds in, never over the waitlist itself.
+  var nudge = document.getElementById('nudge');
   function hideNudge() {
     nudge.classList.remove('show');
     setTimeout(function () { nudge.hidden = true; }, 350);
@@ -1522,43 +1575,16 @@ details p { padding-bottom: 16px; max-width: 42em; }
     remember('tal_nudge_closed', 7);
     hideNudge();
   });
-  document.getElementById('nudge-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!nudgeEmail.value || !nudgeEmail.checkValidity()) {
-      nudgeNote.textContent = 'Enter an email like name@example.com.';
-      nudgeEmail.focus();
-      return;
-    }
-    nudgeNote.textContent = '';
-    openPicker(nudgeEmail.value.trim(), nudgeNote);
-  });
-  if (live && !blocked('tal_nudge_closed') && !blocked('tal_joined')) {
+  if (!blocked('tal_nudge_closed') && !blocked('tal_joined')) {
     setTimeout(function () {
       var w = document.getElementById('waitlist');
       var r = w && w.getBoundingClientRect();
-      var onWaitlist = r && r.top < innerHeight && r.bottom > 0;
-      if (onWaitlist || dialog.open) return;
+      var onWaitlist = r && r.top < innerHeight && r.bottom > 0 && !w.closest('[hidden]');
+      if (onWaitlist) return;
       nudge.hidden = false;
       requestAnimationFrame(function () { nudge.classList.add('show'); });
     }, 10000);
   }
-
-  sportForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var picked = sportForm.querySelector('input[name="sport"]:checked');
-    var age = document.getElementById('sport-age');
-    if (!picked) { sportNote.textContent = 'Pick a sport to get your sheet.'; return; }
-    if (!age.checked) { sportNote.textContent = 'Please confirm you’re 13 or older.'; age.focus(); return; }
-    sendBtn.disabled = true;
-    sportNote.textContent = 'Sending…';
-    SIGNUP.subscribe(picked.value, pendingEmail).then(function () {
-      remember('tal_joined', 3650);
-      location.href = 'release/signup/thanks/?sport=' + encodeURIComponent(picked.value);
-    }, function (err) {
-      sportNote.textContent = err && err.message ? err.message : 'Something went wrong. Please try again in a minute.';
-      sendBtn.disabled = false;
-    });
-  });
 })();
 </script>
 </body>
