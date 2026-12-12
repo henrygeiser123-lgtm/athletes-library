@@ -100,7 +100,7 @@ a{color:var(--deep)}
   .hero h1 span{display:inline;margin-left:8px}
   .lede{font-size:10pt;margin-top:4px;max-width:none}
   .eyebrow{font-size:8pt;margin-bottom:2px}
-  .band{padding:10px 0 4px}
+  .band{padding:8px 0 2px}
   .band.ice{background:none;break-before:page}
   .band h2{font-size:13pt}
   .sub{font-size:9pt;margin-top:2px}
@@ -113,11 +113,12 @@ a{color:var(--deep)}
   .marea,.karea{font-size:8pt}
   .setup{font-size:9pt}
   .steps{gap:1px;padding-left:16px;font-size:9.5pt}
-  .kmove .steps{font-size:9pt}
+  .kmove .steps{font-size:8.5pt}
+  .kmove .setup{font-size:8.5pt}
   .watch{font-size:8.5pt;padding:4px 8px}
   .upgrades{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
-  .upgrades li{padding:7px 10px;gap:8px;border-radius:10px;border-color:#ccc}
-  .upgrades p{font-size:9pt;margin-top:1px}
+  .upgrades li{padding:5px 9px;gap:7px;border-radius:10px;border-color:#ccc}
+  .upgrades p{font-size:8.5pt;margin-top:1px}
   .utool{margin-top:1px;font-size:7.5pt}
   .utool svg,.ticon svg{width:14px;height:14px}
   .kmoves{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
