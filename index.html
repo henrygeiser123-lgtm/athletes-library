@@ -1336,7 +1336,7 @@ details p { padding-bottom: 16px; max-width: 42em; }
   </div>
 </div>
 </aside>
-<script src="release/signup/forms.js"></script>
+<script src="release/signup/forms.js?v=20261212"></script>
 <script>
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
@@ -1524,6 +1524,12 @@ details p { padding-bottom: 16px; max-width: 42em; }
   function blocked(key) { try { return Number(localStorage.getItem(key) || 0) > Date.now(); } catch (err) { return false; } }
 
   // Two-step signup: pick a sport, then email (or open the sheet while email signup is off).
+  var FLOW_DEF = {
+    sheets: { baseball: 'baseball/', football: 'football/', soccer: 'soccer/', basketball: 'basketball/', any: 'any-sport/' },
+    pdfs: { baseball: 'pdf/Post-Game-Release_Baseball-Softball.pdf', football: 'pdf/Post-Game-Release_Football.pdf', soccer: 'pdf/Post-Game-Release_Soccer.pdf', basketball: 'pdf/Post-Game-Release_Basketball.pdf', any: 'pdf/Post-Game-Release_Any-Sport.pdf' },
+    names: { baseball: 'Baseball & Softball', football: 'Football', soccer: 'Soccer', basketball: 'Basketball', any: 'Any Sport' }
+  };
+  function flowMap(key) { return (SIGNUP && SIGNUP[key]) || FLOW_DEF[key]; }
   function setupFlow(root) {
     var steps = {};
     Array.prototype.forEach.call(root.querySelectorAll('[data-step]'), function (el) { steps[el.getAttribute('data-step')] = el; });
@@ -1536,10 +1542,10 @@ details p { padding-bottom: 16px; max-width: 42em; }
     Array.prototype.forEach.call(root.querySelectorAll('[data-sport]'), function (b) {
       b.addEventListener('click', function () {
         sport = b.getAttribute('data-sport');
-        Array.prototype.forEach.call(root.querySelectorAll('[data-sport-name]'), function (n) { n.textContent = SIGNUP.names ? SIGNUP.names[sport] : ''; });
+        Array.prototype.forEach.call(root.querySelectorAll('[data-sport-name]'), function (n) { n.textContent = flowMap('names')[sport]; });
         if (live) { show('email'); return; }
-        var open = root.querySelector('[data-open]'), pdf = root.querySelector('[data-pdf]');
-        if (SIGNUP.sheets) { open.href = 'release/' + SIGNUP.sheets[sport]; pdf.href = 'release/' + SIGNUP.pdfs[sport]; }
+        root.querySelector('[data-open]').href = 'release/' + flowMap('sheets')[sport];
+        root.querySelector('[data-pdf]').href = 'release/' + flowMap('pdfs')[sport];
         show('open');
       });
     });
