@@ -91,9 +91,46 @@ a{color:var(--deep)}
 .fine{font-size:14px;color:var(--muted);max-width:75ch}
 
 @media print{
-  .site-header,.sports,.cta .btn,.head-link{display:none}
-  body{font-size:12pt}
-  .band{padding-block:14px}
-  .band.ice{background:none}
-  .move,.kmove,.upgrades li{border-color:#ccc}
+  @page{size:letter;margin:0.4in}
+  .site-header,.sports,.cta .btn,.head-link,.facts{display:none!important}
+  body{font-size:9.5pt;line-height:1.35}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:0 0 8px}
+  .hero h1{font-size:22pt}
+  .hero h1 span{display:inline;margin-left:8px}
+  .lede{font-size:10pt;margin-top:4px;max-width:none}
+  .eyebrow{font-size:8pt;margin-bottom:2px}
+  .band{padding:10px 0 4px}
+  .band.ice{background:none;break-before:page}
+  .band h2{font-size:13pt}
+  .sub{font-size:9pt;margin-top:2px}
+  .moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+  .move{padding:8px 10px;gap:4px;border-radius:10px;border-color:#ccc}
+  .mhead{grid-template-columns:auto minmax(0,1fr);gap:8px}
+  .mtime{grid-column:2;justify-self:start;font-size:7.5pt;padding:1px 6px}
+  .num,.unum{width:20px;height:20px;font-size:9pt}
+  .mtitle h3,.kmove h3{font-size:10.5pt}
+  .marea,.karea{font-size:8pt}
+  .setup{font-size:9pt}
+  .steps{gap:1px;padding-left:16px;font-size:9.5pt}
+  .kmove .steps{font-size:9pt}
+  .watch{font-size:8.5pt;padding:4px 8px}
+  .upgrades{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+  .upgrades li{padding:7px 10px;gap:8px;border-radius:10px;border-color:#ccc}
+  .upgrades p{font-size:9pt;margin-top:1px}
+  .utool{margin-top:1px;font-size:7.5pt}
+  .utool svg,.ticon svg{width:14px;height:14px}
+  .kmoves{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+  .kmove{padding:8px 10px;gap:4px;border-radius:10px;border-width:1.5px}
+  .ktool,.ktime{font-size:7.5pt}
+  .cta{margin-top:8px;padding:8px 12px;border-radius:10px;background:none;border:1.5px solid var(--navy);color:var(--ink)}
+  .cta h3{color:var(--navy);font-size:11pt}
+  .cta p{color:var(--ink);font-size:9pt;margin-top:2px;max-width:none}
+  .foot{background:none;padding:8px 0 0;border:0}
+  .foot .wrap{gap:4px}
+  .stop{padding:6px 10px;border-radius:10px}
+  .stop h3{font-size:9pt;margin-bottom:2px}
+  .stop p{font-size:8.5pt}
+  .fine{font-size:7.5pt;max-width:none}
+  .move,.kmove,.upgrades li,.stop{break-inside:avoid}
 }
