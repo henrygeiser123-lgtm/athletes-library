@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Get your free Post-Game Release sheet</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="../release.css">
+<style>
+.su-card{margin-top:24px;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--paper);box-shadow:0 10px 30px rgba(30,43,72,.06);max-width:620px}
+.su-label{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--navy);margin:0 0 8px}
+.su-email{width:100%;min-height:50px;padding:0 14px;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px}
+.su-email:focus-visible{border-color:var(--deep);outline:none}
+.su-sports{border:0;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.su-sports legend{padding:0}
+.su-opt{position:relative}
+.su-opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.su-opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;background:var(--ice);font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-size:14px;color:var(--navy)}
+.su-opt:hover span{border-color:var(--car)}
+.su-opt input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.su-opt input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+.su-opt.wide{grid-column:1/-1}
+.su-check{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:16px}
+.su-check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.su-consent{margin-top:12px;font-size:14px;color:var(--muted)}
+.su-btn{margin-top:20px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:15px;cursor:pointer}
+.su-btn:hover{background:#2A3B60}
+.su-btn[disabled]{opacity:.6;cursor:wait}
+.su-note{margin-top:12px;min-height:1.5em;font-size:15px;color:var(--warn)}
+.su-closed{margin-top:24px;max-width:620px;background:var(--ice);border-radius:18px;padding:18px 20px}
+@media (max-width:420px){.su-sports{grid-template-columns:minmax(0,1fr)}.su-opt.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="../../" aria-label="The Athlete's Library, home"><img class="brand-mark" src="../../favicon.svg" alt="" width="36" height="36"><span class="brand-text"><span class="brand-name">THE ATHLETE’S LIBRARY</span><span class="brand-vol">VOL. 1 · RECOVERY</span></span></a>
+  <a class="head-link" href="../../#release-kit">Release Kit</a>
+</div></header>
+<main><section class="hero"><div class="wrap">
+  <p class="eyebrow">Free post-game release sheet</p>
+  <h1>Get the sheet <span>built for your sport</span></h1>
+  <p class="lede">Five no-equipment moves for after a game or practice, about 10 minutes. Pick your sport and we’ll email it to you.</p>
+
+  <form class="su-card" id="su-form" novalidate hidden>
+    <label class="su-label" for="su-email">Email address</label>
+    <input class="su-email" id="su-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+    <fieldset class="su-sports">
+      <legend class="su-label">Your sport</legend>
+      <label class="su-opt"><input type="radio" name="sport" value="baseball"><span>Baseball &amp; Softball</span></label>
+      <label class="su-opt"><input type="radio" name="sport" value="football"><span>Football</span></label>
+      <label class="su-opt"><input type="radio" name="sport" value="soccer"><span>Soccer</span></label>
+      <label class="su-opt"><input type="radio" name="sport" value="basketball"><span>Basketball</span></label>
+      <label class="su-opt wide"><input type="radio" name="sport" value="any"><span>Any Sport</span></label>
+    </fieldset>
+
+    <label class="su-check"><input type="checkbox" id="su-age" required><span>I’m 13 or older.</span></label>
+    <p class="su-consent">You’ll get your sheet plus occasional updates from The Athlete’s Library. Unsubscribe anytime.</p>
+
+    <button class="su-btn" type="submit" id="su-send">Send my sheet</button>
+    <p class="su-note" id="su-note" aria-live="polite"></p>
+  </form>
+
+  <div class="su-closed" id="su-closed">
+    <p>Email signup opens soon. In the meantime, every sheet is free to open on the <a href="../">Post-Game Release page</a>.</p>
+  </div>
+</div></section></main>
+<footer class="foot"><div class="wrap">
+  <p class="fine">For general wellness and recovery. Not medical advice, and not intended to diagnose, treat, cure or prevent any disease or injury. For athletes 13 and older; under 18 with a parent's permission.</p>
+  <p class="fine">The Athlete's Library · Instagram @athletes.library</p>
+</div></footer>
+<script src="forms.js"></script>
+<script>
+(function () {
+  var S = window.TAL_SIGNUP;
+  var form = document.getElementById('su-form');
+  var note = document.getElementById('su-note');
+  var btn = document.getElementById('su-send');
+  if (!S || !S.live) return;
+  form.hidden = false;
+  document.getElementById('su-closed').hidden = true;
+
+  var pre = new URLSearchParams(location.search);
+  if (pre.get('email')) document.getElementById('su-email').value = pre.get('email');
+  var preSport = pre.get('sport');
+  if (preSport && S.forms[preSport]) { var r = form.querySelector('input[value="' + preSport + '"]'); if (r) r.checked = true; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('su-email');
+    var picked = form.querySelector('input[name="sport"]:checked');
+    var age = document.getElementById('su-age');
+    if (!email.value || !email.checkValidity()) { note.textContent = 'Enter an email address like name@example.com.'; email.focus(); return; }
+    if (!picked) { note.textContent = 'Pick your sport.'; return; }
+    if (!age.checked) { note.textContent = 'Please confirm you’re 13 or older.'; age.focus(); return; }
+    note.textContent = '';
+    btn.disabled = true; btn.textContent = 'Sending…';
+    S.subscribe(picked.value, email.value.trim()).then(function () {
+      try { localStorage.setItem('tal_joined', String(Date.now() + 3650 * 864e5)); } catch (err) {}
+      location.href = 'thanks/?sport=' + encodeURIComponent(picked.value);
+    }, function (err) {
+      note.textContent = err && err.message ? err.message : 'Something went wrong. Please try again in a minute.';
+      btn.disabled = false; btn.textContent = 'Send my sheet';
+    });
+  });
+})();
+</script>
+</body>
+</html>

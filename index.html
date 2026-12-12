@@ -182,6 +182,9 @@ p { margin: 0; text-wrap: pretty; }
 .sport-opt.wide { grid-column: 1 / -1; }
 .sport-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; flex-wrap: wrap; }
 .sport-dialog .form-note { margin-top: 12px; }
+.sport-age { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; color: var(--ink); }
+.sport-age input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--heading); }
+.sport-consent { margin-top: 8px !important; font-size: 0.9rem; }
 .freebie-line { margin-top: 10px; font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--on-dark-accent); }
 
 /* Corner nudge (freebie) */
@@ -823,7 +826,7 @@ details p { padding-bottom: 16px; max-width: 42em; }
           <a class="btn btn-primary" href="#release-kit">See the Release Kit</a>
         </div>
         <div class="price-line">$49.99 · Free US shipping · Ages 13+</div>
-        <a class="hero-offer" href="#waitlist" data-goto="home"><span class="offer-badge">Launch offer</span><span>Waitlist members get <b>15% off</b> + a <b>free Post-Game Release sheet</b> for their sport</span><span class="ho-go">Join the waitlist <span aria-hidden="true">→</span></span></a>
+        <a class="hero-offer" href="#waitlist" data-goto="home" data-signup-on hidden><span class="offer-badge">Launch offer</span><span>Waitlist members get <b>15% off</b> + a <b>free Post-Game Release sheet</b> for their sport</span><span class="ho-go">Join the waitlist <span aria-hidden="true">→</span></span></a>
       </div>
       <figure class="bag-figure">
         <svg class="bag-cords" viewBox="0 0 120 50" aria-hidden="true"><path d="M52,50 C40,20 30,4 46,4 C60,4 58,26 56,50 M68,50 C80,20 90,4 74,4 C60,4 62,26 64,50" fill="none" stroke="var(--cord)" stroke-width="4" stroke-linecap="round"/></svg>
@@ -1128,14 +1131,15 @@ details p { padding-bottom: 16px; max-width: 42em; }
   <!-- 13. Final CTA + waitlist -->
   <div class="pp-chapter pp-dark pp-final" id="waitlist">
     <div class="wrap">
-      <div class="rv" style="display:flex;justify-content:center;margin-bottom:18px"><span class="offer-badge">Launch offer</span></div>
+      <div class="rv" style="display:flex;justify-content:center;margin-bottom:18px" data-signup-on hidden><span class="offer-badge">Launch offer</span></div>
       <h2 class="pp-xl rv">Ready when you are.</h2>
-      <p class="pp-sub rv" style="--d: 0.1s; margin: 20px auto 0">Join the waitlist before the Release Kit drops and get <b>15% off your first order</b>, plus a <b>free Post-Game Release sheet</b> built for your sport.</p>
-      <p class="offer-price final-price rv" style="--d: 0.14s"><span class="op-base">$49.99</span><span class="op-arrow" aria-hidden="true">→</span><span class="op-deal">$42.49 for waitlist members</span></p>
+      <p class="pp-sub rv" style="--d: 0.1s; margin: 20px auto 0" data-signup-off>Join the waitlist to be first when the Release Kit drops.</p>
+      <p class="pp-sub rv" style="--d: 0.1s; margin: 20px auto 0" data-signup-on hidden>Join the waitlist before the Release Kit drops and get <b>15% off your first order</b>, plus a <b>free Post-Game Release sheet</b> built for your sport.</p>
+      <p class="offer-price final-price rv" style="--d: 0.14s" data-signup-on hidden><span class="op-base">$49.99</span><span class="op-arrow" aria-hidden="true">→</span><span class="op-deal">$42.49 for waitlist members</span></p>
       <form class="signup pp-signup rv" id="signup-form" novalidate style="--d: 0.2s">
         <label for="signup-email">Email address</label>
         <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn btn-primary" type="submit">Claim 15% off</button>
+        <button class="btn btn-primary" type="submit" id="signup-btn">Join the waitlist</button>
       </form>
       <p class="freebie-line" id="freebie-line" hidden>15% off at launch + a free Post-Game Release sheet for your sport</p>
       <p class="form-note" id="signup-note" aria-live="polite"></p>
@@ -1152,6 +1156,8 @@ details p { padding-bottom: 16px; max-width: 42em; }
             <label class="sport-opt"><input type="radio" name="sport" value="basketball"><span>Basketball</span></label>
             <label class="sport-opt wide"><input type="radio" name="sport" value="any"><span>Any sport</span></label>
           </fieldset>
+          <label class="sport-age"><input type="checkbox" id="sport-age"><span>I’m 13 or older.</span></label>
+          <p class="sport-consent">You’ll get your sheet plus occasional updates from The Athlete’s Library. Unsubscribe anytime.</p>
           <p class="form-note" id="sport-note" aria-live="polite"></p>
           <div class="sport-actions">
             <button class="btn btn-ghost" type="button" id="sport-cancel">Cancel</button>
@@ -1161,7 +1167,7 @@ details p { padding-bottom: 16px; max-width: 42em; }
       </dialog>
       <p class="rv" style="--d: 0.26s; margin-top: 18px"><a class="btn btn-ghost" href="#release-kit">See the Release Kit</a></p>
       <div class="price-line rv" style="--d: 0.3s; margin-top: 18px">$49.99 · Free US shipping · Ages 13+</div>
-      <p class="fine rv" style="--d: 0.32s; margin-top: 10px">One 15% code per email, for your first Release Kit order.</p>
+      <p class="fine rv" style="--d: 0.32s; margin-top: 10px" data-signup-on hidden>One 15% code per email, for your first Release Kit order.</p>
     </div>
   </div>
 </section>
@@ -1192,7 +1198,7 @@ details p { padding-bottom: 16px; max-width: 42em; }
 
       <div class="faq-group">
         <h3>The kit</h3>
-        <details><summary>How does the launch offer work?</summary><p>Join the waitlist before the Release Kit drops. You’ll get a free Post-Game Release sheet for your sport, and on launch day a code for 15% off your first order, which takes the $49.99 kit to $42.49. One code per email.</p></details>
+        <details data-signup-on hidden><summary>How does the launch offer work?</summary><p>Join the waitlist before the Release Kit drops. You’ll get a free Post-Game Release sheet for your sport, and on launch day a code for 15% off your first order, which takes the $49.99 kit to $42.49. One code per email.</p></details>
         <details><summary>How is this different from buying the stuff on Amazon?</summary><p>You could piece it together from five listings. We picked tools that work together, put them in one bag, and added the guide and videos so you actually know what to do with them tonight.</p></details>
         <details><summary>I’ve never done cupping or scraping. Is it hard?</summary><p>No. Start light: a half-squeeze on the cups for 3–5 minutes, and light pressure with the scraper. The QR code on the last card opens the full guide, with a video for each step as they are released.</p></details>
         <details><summary>Will cupping leave marks?</summary><p>Usually, yes. Round marks are normal and fade over several days. Don’t cup the same spot again until they’re gone.</p></details>
@@ -1282,6 +1288,7 @@ details p { padding-bottom: 16px; max-width: 42em; }
   </form>
   <p class="form-note" id="nudge-note" aria-live="polite"></p>
 </aside>
+<script src="release/signup/forms.js"></script>
 <script>
 (function () {
   var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
@@ -1459,17 +1466,12 @@ details p { padding-bottom: 16px; max-width: 42em; }
   }
   route();
 
-  // Kit form action URLs, one per sport. Paste each form's action URL
-  // (https://app.kit.com/forms/<ID>/subscriptions) from its embed code.
-  // While any are empty, the site stays in preview mode and promises no freebie.
-  var KIT_FORMS = {
-    baseball: '',
-    football: '',
-    soccer: '',
-    basketball: '',
-    any: ''
-  };
-  var live = Object.keys(KIT_FORMS).every(function (k) { return KIT_FORMS[k]; });
+  // Signup settings live in release/signup/forms.js (one Kit form per sport).
+  var SIGNUP = window.TAL_SIGNUP || { live: false };
+  var live = SIGNUP.live;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-signup-on]'), function (el) { el.hidden = !live; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-signup-off]'), function (el) { el.hidden = live; });
+  if (live) document.getElementById('signup-btn').textContent = 'Claim 15% off';
 
   var form = document.getElementById('signup-form');
   var note = document.getElementById('signup-note');
@@ -1544,25 +1546,18 @@ details p { padding-bottom: 16px; max-width: 42em; }
   sportForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var picked = sportForm.querySelector('input[name="sport"]:checked');
-    if (!picked) { sportNote.textContent = 'Pick a sport to get your guide.'; return; }
-    var data = new FormData();
-    data.append('email_address', pendingEmail);
+    var age = document.getElementById('sport-age');
+    if (!picked) { sportNote.textContent = 'Pick a sport to get your sheet.'; return; }
+    if (!age.checked) { sportNote.textContent = 'Please confirm you’re 13 or older.'; age.focus(); return; }
     sendBtn.disabled = true;
     sportNote.textContent = 'Sending…';
-    fetch(KIT_FORMS[picked.value], { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
-      .then(function () {
-        dialog.close ? dialog.close() : dialog.removeAttribute('open');
-        form.reset();
-        sportForm.reset();
-        doneNote.textContent = 'You’re on the list. Check your inbox to confirm your email, and your guide will arrive right after.';
-        remember('tal_joined', 3650);
-        if (doneNote === nudgeNote) setTimeout(hideNudge, 4000); else hideNudge();
-      })
-      .catch(function () {
-        sportNote.textContent = 'Something went wrong. Please try again in a minute.';
-      })
-      .then(function () { sendBtn.disabled = false; });
+    SIGNUP.subscribe(picked.value, pendingEmail).then(function () {
+      remember('tal_joined', 3650);
+      location.href = 'release/signup/thanks/?sport=' + encodeURIComponent(picked.value);
+    }, function (err) {
+      sportNote.textContent = err && err.message ? err.message : 'Something went wrong. Please try again in a minute.';
+      sendBtn.disabled = false;
+    });
   });
 })();
 </script>
